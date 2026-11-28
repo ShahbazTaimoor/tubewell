@@ -1752,7 +1752,22 @@ h+='<div class="wtr wtot wtotG2"><span class="wtl">کل جمع</span><span></spa
 /* ===== v1.3.12: Phone notification — app khula/background ho to nayi entry/wasooli par ===== */
 /* ===== v1.3.14: Level-2 push — app band ho tab bhi (Cloudflare Worker relay + FCM token) ===== */
 const NWRK='https://aslam-notify.shahbaztaimoor0055.workers.dev/',NSEC='aslam-TR7k-m2Qv-9xLd-Pn4W-8cJh-5bFs-3gZq-6vRt',NVAP='BMFWh2-zfNwAxopMupdeGZ10E-zqjtXaC0SVPrjFP_M-JFFXFWR-fe3IFoi7T63jfrN6M2u_rRfrhBNJsDoi6Eo';
-function ntPushSend(fUid,t,b){try{if(!fUid||!NWRK)return;fetch(NWRK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:NSEC,farmerId:fUid,title:t,body:b,link:location.origin+location.pathname})}).catch(()=>{})}catch(e){}}
+/* v1.3.29: push outbox — internet band ho to notification zaya na ho: IndexedDB queue 'aslam_ntq' me save; net wapis aane par khud bhej dein — app khula ho ya band (SW background-sync 'ntq') */
+let nqToAt=0;
+function nqDB(){return new Promise(function(rs,rj){try{const q=indexedDB.open('aslam_ntq',1);q.onupgradeneeded=function(){try{q.result.createObjectStore('q',{keyPath:'id'})}catch(e){}};q.onsuccess=function(){rs(q.result)};q.onerror=function(){rj(q.error)}}catch(e){rj(e)}})}
+function nqAll(){return new Promise(function(rs){nqDB().then(function(db){try{const rq=db.transaction('q','readonly').objectStore('q').getAll();rq.onsuccess=function(){rs(rq.result||[])};rq.onerror=function(){rs([])}}catch(e){rs([])}}).catch(function(){rs([])})})}
+function nqDel(id){return new Promise(function(rs){nqDB().then(function(db){try{const tx=db.transaction('q','readwrite');tx.objectStore('q').delete(id);tx.oncomplete=rs;tx.onerror=rs}catch(e){rs()}}).catch(function(){rs()})})}
+function nqAdd(p){return new Promise(function(rs){nqDB().then(function(db){try{const tx=db.transaction('q','readwrite');tx.objectStore('q').put({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),p:p,at:Date.now(),tries:0});tx.oncomplete=rs;tx.onerror=rs}catch(e){rs()}}).catch(function(){rs()})})}
+function nqTrim(){return nqAll().then(function(a){if(a.length>200){const ids=a.slice(0,a.length-200).map(function(x){return x.id});return Promise.all(ids.map(function(id){return nqDel(id)}))}return 0})}
+async function nqFlush(){let its=[];try{its=await nqAll()}catch(e){return 0}if(!its.length)return 0;let ok=0;
+for(let i=0;i<its.length;i++){const it=its[i];try{const c=new AbortController(),to=setTimeout(function(){try{c.abort()}catch(e){}},12000);const r=await fetch(NWRK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(it.p),signal:c.signal});clearTimeout(to);
+if(r&&r.ok){ok++;nqDel(it.id)}else if(r&&r.status>=400&&r.status<500&&r.status!==408&&r.status!==429){nqDel(it.id)}}catch(e){}}
+return ok}
+function ntQArm(){try{if(navigator.serviceWorker){try{if('sync' in navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){try{r.sync.register('ntq')}catch(e){}}).catch(function(){});if(navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({t:'ntq'})}catch(e2){}}}catch(e){}}
+async function ntQTry(p){let done=false;try{const c=new AbortController(),to=setTimeout(function(){try{c.abort()}catch(e){}},10000);const r=await fetch(NWRK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:c.signal});clearTimeout(to);if(r&&r.ok)done=true}catch(e){}
+if(done)return;try{await nqAdd(p);nqTrim();ntQArm();if(!navigator.onLine&&Date.now()-nqToAt>20000){nqToAt=Date.now();try{toast(BL()==='ur'?'📵 انٹرنیٹ بند ہے — اطلاع قطار میں محفوظ ہو گئی؛ نیٹ واپس آئے گی تو کسان کو خود چلی جائے گی':'📵 Internet band hai — ittila queue mein save ho gayi; net wapis aane par kisan ko khud chali jaye gi')}catch(e){}}}catch(e2){}}
+function ntQBoot(){try{window.addEventListener('online',function(){try{nqFlush().then(function(n){if(n){try{toast(BL()==='ur'?'📶 انٹرنیٹ واپس آ گیا — رکی ہوئی اطلاعات کسان کو بھیج دی گئیں':'📶 Internet wapis aa gaya — pending notifications kisan ko bhej di gayin')}catch(e){}}})}catch(e){}try{if(U&&ntPerm()==='granted')ntPushReg(true)}catch(e2){}});document.addEventListener('visibilitychange',function(){try{if(!document.hidden&&navigator.onLine)nqFlush()}catch(e){}});setInterval(function(){try{if(navigator.onLine&&!document.hidden)nqFlush()}catch(e){}},90000);try{if(navigator.onLine)nqFlush()}catch(e3){}ntQArm()}catch(e){}}
+function ntPushSend(fUid,t,b){try{if(!fUid||!NWRK)return;ntQTry({secret:NSEC,farmerId:fUid,title:t,body:b,link:location.origin+location.pathname})}catch(e){}}
 /* ===== v1.3.18: Notification ka text — Settings mein har qisam ke 3 suggested Urdu text + apna text ===== */
 function ntxGet(){try{const v=JSON.parse(localStorage.getItem('aslam_ntx')||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 function ntxSet(v){try{localStorage.setItem('aslam_ntx',JSON.stringify(v))}catch(e){}}
@@ -1782,7 +1797,7 @@ function ntxCx(k){try{const c=ntxGet(),el=$('ntxta'+k),v=((el&&el.value)||'').tr
 let ntpS=0;
 function ntPushReg(quiet){try{if(!U||ntpS)return;if(!('serviceWorker' in navigator)||!('Notification' in window))return;if(ntPerm()!=='granted')return;if(!(window.firebase&&firebase.messaging&&firebase.messaging.isSupported&&firebase.messaging.isSupported()))return;ntpS=1;
 try{navigator.serviceWorker.ready.then(r=>{try{firebase.messaging().getToken({vapidKey:NVAP,serviceWorkerRegistration:r}).then(tok=>{if(tok){try{FS.collection('ftok').doc(U.uid).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),upAt:Date.now()},{merge:true});try{const ntFst=!localStorage.getItem('aslam_ntdone');try{localStorage.setItem('aslam_ntdone','1')}catch(e6){}if(quiet&&ntFst)toast(BL()==='ur'?'🔔 Notification chalu ho gayi — ab har nayi entry ya wasooli ki ittila aaye gi':'🔔 Notifications on — you will now get an alert for every new entry or payment')}catch(e5){}}catch(e){}try{if(!quiet)toast(BL()==='ur'?'🔔 Push chalu — app band ho to bhi notification aayegi':'🔔 Push on — works even when the app is closed')}catch(e2){}}else ntpS=0}).catch(()=>{ntpS=0})}catch(e){ntpS=0}}).catch(()=>{ntpS=0})}catch(e){ntpS=0}}catch(e){}}
-const NTSEEN={};
+let NTSEEN={};try{NTSEEN=JSON.parse(localStorage.getItem('aslam_ntseen')||'{}')||{}}catch(e){NTSEEN={}}
 const ntPerm=()=>{try{return ('Notification' in window)?Notification.permission:'na'}catch(e){return 'na'}};
 /* ===== v1.3.17: FULL-SCREEN notification gate — farmer jab tak ON nahi dabata, us ka khata nazar nahi aata ===== */
 const NTSK='aslam_ntsk';
@@ -1826,7 +1841,7 @@ return '<div class="card">'+BH('\u{1F514} Phone notification','\u{1F514} \u0641\
 function ntDiff(frId,d){try{
 if(ST.role!=='farmer'||!d)return;
 const ek=(d.entries||[]).map(x=>x.id||'').join(','),pk=(d.pays||[]).map(x=>x.id||'').join(','),ok=(d.olds||[]).map(x=>x.id||'').join(',');
-const s=NTSEEN[frId];NTSEEN[frId]={e:ek,p:pk,o:ok};
+const s=NTSEEN[frId];NTSEEN[frId]={e:ek,p:pk,o:ok};try{localStorage.setItem('aslam_ntseen',JSON.stringify(NTSEEN))}catch(e5){}
 if(!s)return;
 const ne=(d.entries||[]).filter(x=>x.id&&(','+s.e+',').indexOf(','+x.id+',')<0);
 const np=(d.pays||[]).filter(x=>x.id&&(','+s.p+',').indexOf(','+x.id+',')<0);
@@ -2547,7 +2562,7 @@ const fail=()=>{try{if(btn)btn.textContent='▶'}catch(e){}toast(BT(navigator.on
 gv().then(got).catch(()=>gv({source:'server'}).then(got).catch(fail))}catch(e){try{if(btn)btn.textContent='▶'}catch(e){}}}}
 
 /* Version number (Settings ke "Version v__" ke liye). v1.1.0 se version scheme badal gayi: ab semver-style (1.1.0, 1.1.1, 1.2.0 …). Feature-announcement popup v62 se mukammal band — ab koi update popup nahi aata. */
-const APPV='1.3.28';
+const APPV='1.3.29';
 
 /* Long-press par text-selection aur context-menu band (v62) — input/textarea mein paste ka menu chalta rehta hai */
 document.addEventListener('contextmenu',function(e){var t=e.target;try{if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return}catch(_){}e.preventDefault()},false);
@@ -2558,5 +2573,5 @@ if(hadLogin()&&!navigator.onLine){document.documentElement.classList.remove('aut
 setTimeout(()=>{const h=document.documentElement.classList;if(h.contains('authwait')&&!$('lg')){if(hadLogin()){h.remove('authwait');st('⚠️ Offline: data phone mein save hai')}else showLogin('<b>Check your internet and try again.</b>')}},2500);
 /* v96 splash hide: kam az kam ~2.1s + (login dikh jaye ya auth check mukammal) — phir naram fade; JS na chale to CSS spvis 9s safety */
 (function(){var sp=$('splash');if(!sp)return;var t0=Date.now(),done=false;var h=function(){if(done)return;done=true;try{document.documentElement.classList.remove('spboot')}catch(e){}sp.classList.add('spout');setTimeout(function(){if(sp)sp.classList.add('gone')},620)};var iv=setInterval(function(){var c=document.documentElement.classList;if(Date.now()-t0>=2100&&(c.contains('lgshow')||!c.contains('authwait'))){clearInterval(iv);h()}},140);setTimeout(function(){clearInterval(iv);h()},9000)})();
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='upd')toast('Naya update mil gaya. App band karke dobara kholein.')})}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='upd')toast('Naya update mil gaya. App band karke dobara kholein.')})};try{ntQBoot()}catch(e){}
 </script></body></html>
