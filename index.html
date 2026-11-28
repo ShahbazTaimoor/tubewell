@@ -769,7 +769,7 @@ html[data-th=raat] #q::placeholder{color:#8FA6B8}
 .mrowb.ta .vpl{background:var(--g2);color:var(--g)}
 .vdur{font-size:calc(12.5px*var(--fs));opacity:.85;white-space:nowrap}
 .mvb .mtm{margin-inline-start:auto;flex:none}
-</style><script>document.documentElement.classList.add('authwait','spboot');try{var _t=localStorage.getItem('aslam_theme');if(_t)document.documentElement.setAttribute('data-th',_t)}catch(e){}try{var _sl=JSON.parse(localStorage.getItem('aslam_st')||'{}').lang;if(_sl==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}else{document.documentElement.lang='ur';document.documentElement.dir='rtl'}}catch(e){}try{var _fw=document.documentElement.clientWidth||window.innerWidth||390;_fw=Math.min(1,Math.max(.78,_fw/390));_fw=Math.round(_fw*1000)/1000;document.documentElement.style.setProperty('--fs',String(_fw))}catch(e){}</script></head>
+</style><script>document.documentElement.classList.add('authwait','spboot');try{var _t=localStorage.getItem('aslam_theme');if(_t)document.documentElement.setAttribute('data-th',_t);document.documentElement.setAttribute('data-theme',_t==='raat'?'dark':'light')}catch(e){try{document.documentElement.setAttribute('data-theme','light')}catch(_e){}}try{var _sl=JSON.parse(localStorage.getItem('aslam_st')||'{}').lang;if(_sl==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}else{document.documentElement.lang='ur';document.documentElement.dir='rtl'}}catch(e){}try{var _fw=document.documentElement.clientWidth||window.innerWidth||390;_fw=Math.min(1,Math.max(.78,_fw/390));_fw=Math.round(_fw*1000)/1000;document.documentElement.style.setProperty('--fs',String(_fw))}catch(e){}</script></head>
 <body><div class="app">
 <header class="top"><svg class="wv" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q50 5 100 30T200 30T300 30T400 30V60H0Z"/></svg>
 <div class="hr"><img class="lg" src="icon-192.png" alt=""><div class="hn"><h1 id="appn" class="nt">ٹیوب ویل کھاتہ</h1><div class="net" id="net"><i></i><span>Online</span></div></div><button id="nbtn" class="nbtn" type="button" aria-label="Notifications" onclick="notifToggle()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="nbdg" class="nbdg" style="display:none">0</span></button></div>
@@ -1072,7 +1072,7 @@ raat:{n:'Raat (Dark)',g:'#F2B544',g2:'#2A3338',ink:'#EDEFEA',mut:'#8E9A9E',line:
 sunehri:{n:'Sunehri Zameen',g:'#9A6A0E',g2:'#F4EBC9',ink:'#2B2A1A',mut:'#7A765F',line:'#E6DEC3',bg:'#F7F3E8',card:'#FFFDF6',red:'#A53C26',redbg:'#F9E4DD',h1:'#3B4A1F',h2:'#6B7F2E',pt:'#FFFFFF',ig:'#4F6122',il:'#F4EBC9',tc:'#3B4A1F',rb:'#E6F0FF',rc:'#1D4E89'},
 indigo:{n:'Royal Indigo',g:'#3949AB',g2:'#E9ECFA',ink:'#202B40',mut:'#718096',line:'#E5E0D6',bg:'#F7F2E8',card:'#FFFDF8',red:'#B93843',redbg:'#FCEBEC',h1:'#202B68',h2:'#3949AB',pt:'#FFFFFF',ig:'#3949AB',il:'#E9ECFA',tc:'#202B68',rb:'#E3F4EA',rc:'#25865A',ac:'#D9A441',ci:'#202B40',cm:'#718096',cl:'#E5E0D6',cs:'#F7F2E8',cr:'#B93843'}};
 let th='neela';try{th=localStorage.getItem('aslam_theme')||'neela'}catch(e){}
-function applyTh(k){if(!TH[k])k='neela';th=k;const t=TH[k],r=document.documentElement.style;['g','g2','ink','mut','line','bg','card','red','redbg','h1','h2','pt','rb','rc','ac'].forEach(v=>r.setProperty('--'+v,t[v]||t.g));document.documentElement.setAttribute('data-th',k);
+function applyTh(k){if(!TH[k])k='neela';th=k;const t=TH[k],r=document.documentElement.style;['g','g2','ink','mut','line','bg','card','red','redbg','h1','h2','pt','rb','rc','ac'].forEach(v=>r.setProperty('--'+v,t[v]||t.g));document.documentElement.setAttribute('data-th',k);document.documentElement.setAttribute('data-theme',k==='raat'?'dark':'light');
 const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.tc;try{localStorage.setItem('aslam_theme',k)}catch(e){}}
 applyTh(th);
 function thPick(){let o=$('thm');if(o){o.remove();return}o=document.createElement('div');o.id='thm';o.className='ov';o.onclick=e=>{if(e.target===o)o.remove()};
@@ -2592,7 +2592,7 @@ const fail=()=>{try{if(btn)btn.textContent='▶'}catch(e){}toast(BT(navigator.on
 gv().then(got).catch(()=>gv({source:'server'}).then(got).catch(fail))}catch(e){try{if(btn)btn.textContent='▶'}catch(e){}}}}
 
 /* Version number (Settings ke "Version v__" ke liye). v1.1.0 se version scheme badal gayi: ab semver-style (1.1.0, 1.1.1, 1.2.0 …). Feature-announcement popup v62 se mukammal band — ab koi update popup nahi aata. */
-const APPV='1.3.30';
+const APPV='1.3.31';
 
 /* Long-press par text-selection aur context-menu band (v62) — input/textarea mein paste ka menu chalta rehta hai */
 document.addEventListener('contextmenu',function(e){var t=e.target;try{if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return}catch(_){}e.preventDefault()},false);
