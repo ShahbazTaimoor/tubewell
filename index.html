@@ -200,7 +200,9 @@ button{transition:transform .12s ease,background .25s,color .25s,opacity .2s}but
 .tx i.od{background:#E0A030}.tc.oc{background:rgba(224,160,48,.16)}
 @font-face{font-family:'AlviNastaleeq';src:local('Alvi Nastaleeq'),local('AlviNastaleeq'),url('alvi-nastaleeq.woff2') format('woff2');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+060C,U+061B,U+061F,U+06D4}
 @font-face{font-family:'JameelNoori';src:local('Jameel Noori Nastaleeq'),local('JameelNooriNastaleeq'),local('Jameel Noori Nastaleeq Kasheeda'),url('jameel.woff') format('woff');font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+060C,U+061B,U+061F}
-:root{--uf:'AlviNastaleeq','JameelNoori','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Noto Naskh Arabic','Droid Arabic Naskh','Geeza Pro','Segoe UI',Arial,serif}
+/* v1.3.32: numbers + Latin letters simple system font par — Urdu glyphs Alvi Nastaleeq par hi (unicode-range) */
+@font-face{font-family:'TkNum';src:local('Roboto'),local('Helvetica Neue'),local('HelveticaNeue'),local('Arial'),local('Segoe UI'),local('DejaVu Sans'),local('Liberation Sans'),local('Noto Sans');unicode-range:U+0030-0039,U+0041-005A,U+0061-007A,U+002B,U+002D,U+002F,U+003A,U+0028,U+0029,U+002C,U+002E,U+0025;font-display:swap}
+:root{--uf:'TkNum','AlviNastaleeq','JameelNoori','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Noto Naskh Arabic','Droid Arabic Naskh','Geeza Pro','Segoe UI',Arial,serif}
 html[lang=ur] body,html[lang=ur] button,html[lang=ur] input,html[lang=ur] select,html[lang=ur] textarea{font-family:var(--uf);line-height:2}
 html[lang=ur] body *{font-family:var(--uf)!important}
 html[lang=ur] body{font-size:calc(15px*var(--fs))}html[lang=ur] .sm,html[lang=ur] small{font-size:calc(12px*var(--fs))}
@@ -769,7 +771,7 @@ html[data-th=raat] #q::placeholder{color:#8FA6B8}
 .mrowb.ta .vpl{background:var(--g2);color:var(--g)}
 .vdur{font-size:calc(12.5px*var(--fs));opacity:.85;white-space:nowrap}
 .mvb .mtm{margin-inline-start:auto;flex:none}
-</style><script>document.documentElement.classList.add('authwait','spboot');try{var _t=localStorage.getItem('aslam_theme');if(_t)document.documentElement.setAttribute('data-th',_t);document.documentElement.setAttribute('data-theme',_t==='raat'?'dark':'light')}catch(e){try{document.documentElement.setAttribute('data-theme','light')}catch(_e){}}try{var _sl=JSON.parse(localStorage.getItem('aslam_st')||'{}').lang;if(_sl==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}else{document.documentElement.lang='ur';document.documentElement.dir='rtl'}}catch(e){}try{var _fw=document.documentElement.clientWidth||window.innerWidth||390;_fw=Math.min(1,Math.max(.78,_fw/390));_fw=Math.round(_fw*1000)/1000;document.documentElement.style.setProperty('--fs',String(_fw))}catch(e){}</script></head>
+</style><script>document.documentElement.classList.add('authwait','spboot');try{var _t=localStorage.getItem('aslam_theme');if(_t)document.documentElement.setAttribute('data-th',_t);document.documentElement.setAttribute('data-theme',_t==='raat'?'dark':'light')}catch(e){try{document.documentElement.setAttribute('data-theme','light')}catch(_e){}}try{var _sl=JSON.parse(localStorage.getItem('aslam_st')||'{}').lang;if(_sl==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}else{document.documentElement.lang='ur';document.documentElement.dir='rtl';try{var _pf=document.createElement('link');_pf.rel='preload';_pf.as='font';_pf.type='font/woff2';_pf.href='alvi-nastaleeq.woff2';_pf.crossOrigin='anonymous';document.head.appendChild(_pf)}catch(_pe){}}}catch(e){}try{var _fw=document.documentElement.clientWidth||window.innerWidth||390;_fw=Math.min(1,Math.max(.78,_fw/390));_fw=Math.round(_fw*1000)/1000;document.documentElement.style.setProperty('--fs',String(_fw))}catch(e){}</script></head>
 <body><div class="app">
 <header class="top"><svg class="wv" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q50 5 100 30T200 30T300 30T400 30V60H0Z"/></svg>
 <div class="hr"><img class="lg" src="icon-192.png" alt=""><div class="hn"><h1 id="appn" class="nt">ٹیوب ویل کھاتہ</h1><div class="net" id="net"><i></i><span>Online</span></div></div><button id="nbtn" class="nbtn" type="button" aria-label="Notifications" onclick="notifToggle()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span id="nbdg" class="nbdg" style="display:none">0</span></button></div>
@@ -1021,7 +1023,7 @@ if(d){const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.one
 const W=1080,M=24,RH=72,nE=Math.max(E.length,1),nP=Math.max(P.length,1);
 const H=380+70+(nE+2)*RH+40+70+(nP+2)*RH+40+270+90+(t.old>0?58:0)+(PH.length?100+Math.ceil(PH.length/3)*396:0);
 const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';
-const FF='"Geeza Pro","Noto Naskh Arabic","Noto Nastaliq Urdu","Droid Arabic Naskh","Segoe UI",Arial,sans-serif';
+const FF='"TkNum","Geeza Pro","Noto Naskh Arabic","Noto Nastaliq Urdu","Droid Arabic Naskh","Segoe UI",Arial,sans-serif';
 const font=(sz,b)=>{x.font=(b?'bold ':'')+sz+'px '+FF};
 x.fillStyle='#fff';x.fillRect(0,0,W,H);
 const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,TH[th].h1);g.addColorStop(1,TH[th].h2);x.fillStyle=g;x.fillRect(0,0,W,210);
@@ -2592,7 +2594,7 @@ const fail=()=>{try{if(btn)btn.textContent='▶'}catch(e){}toast(BT(navigator.on
 gv().then(got).catch(()=>gv({source:'server'}).then(got).catch(fail))}catch(e){try{if(btn)btn.textContent='▶'}catch(e){}}}}
 
 /* Version number (Settings ke "Version v__" ke liye). v1.1.0 se version scheme badal gayi: ab semver-style (1.1.0, 1.1.1, 1.2.0 …). Feature-announcement popup v62 se mukammal band — ab koi update popup nahi aata. */
-const APPV='1.3.31';
+const APPV='1.3.32';
 
 /* Long-press par text-selection aur context-menu band (v62) — input/textarea mein paste ka menu chalta rehta hai */
 document.addEventListener('contextmenu',function(e){var t=e.target;try{if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return}catch(_){}e.preventDefault()},false);
