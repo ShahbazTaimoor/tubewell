@@ -1822,16 +1822,23 @@ function ntdlFlushQ(){try{if(ST.role!=='farmer'||!U||!FS)return;const now=Date.n
 /* ===== v1.3.18: Notification ka text — Settings mein har qisam ke 3 suggested Urdu text + apna text ===== */
 function ntxGet(){try{const v=JSON.parse(localStorage.getItem('aslam_ntx')||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 function ntxSet(v){try{localStorage.setItem('aslam_ntx',JSON.stringify(v))}catch(e){}}
-const NTXS={e:['آج پانی {min} منٹ چلا، خرچہ {rs} روپے ہوا۔','انٹری درج: {tar}، {shuru} تا {khatm} — کل {rs} روپے۔','السلام علیکم! آج آپ کے کھیت میں پانی لگا، خرچہ {rs} روپے درج ہوا۔','آج پانی {ghanta} چلا، خرچہ {rs} روپے ہوا۔'],p:['آپ کی ادائیگی {rs} روپے موصول ہو گئی، شکریہ!','ادائیگی موصول: {rs} روپے ({tar}) — باقی {baqi} روپے۔','السلام علیکم! آپ کی {rs} روپے کی ادائیگی مل گئی، باقی {baqi} روپے ہیں۔'],o:['یاد دہانی: پرانا حساب {rs} روپے باقی ہے۔','پرانے حساب کی {rs} روپے باقی ہیں، براہ کرم جلد ادائیگی کر دیں۔','السلام علیکم! آپ کے خاتے میں پرانے واجبات {rs} روپے ہیں۔']};
+const NTXS={e:['آج پانی {min} منٹ چلا، خرچہ {rs} روپے ہوا۔','انٹری درج: {tar}، {shuru} تا {khatm} — کل {rs} روپے۔','السلام علیکم! آج آپ کے کھیت میں پانی لگا، خرچہ {rs} روپے درج ہوا۔','آج پانی {ghanta} چلا، خرچہ {rs} روپے ہوا۔','آج پانی {kul} چلا، رعایت {rayat} ملی — خرچہ {rs} روپے، آپ کے {bacha} بچ گئے','انٹری درج: {tar} — کل {kul}، رعایت {rayat}، خرچہ {rs} روپے، ✔ {bacha} بچ گئے'],p:['آپ کی ادائیگی {rs} روپے موصول ہو گئی، شکریہ!','ادائیگی موصول: {rs} روپے ({tar}) — باقی {baqi} روپے۔','السلام علیکم! آپ کی {rs} روپے کی ادائیگی مل گئی، باقی {baqi} روپے ہیں۔'],o:['یاد دہانی: پرانا حساب {rs} روپے باقی ہے۔','پرانے حساب کی {rs} روپے باقی ہیں، براہ کرم جلد ادائیگی کر دیں۔','السلام علیکم! آپ کے خاتے میں پرانے واجبات {rs} روپے ہیں۔']};
 /* v1.3.19: {ghanta} token — ghaantay+minutes (misal: 1 گھنٹہ 30 منٹ) */
 function ntGhanta(m){m=Math.max(0,Math.round(+m||0));const h=Math.floor(m/60),n=m-h*60;return (h?h+(h===1?' گھنٹہ':' گھنٹے')+(n?' ':''):'')+(n?n+' منٹ':'')||'0 منٹ'}
+/* v1.3.34: DEFAULT entry-notification body — poori detail: total waqt + rayaat + kharcha + JO BACH GAYE */
+function ntEbody(o,UR){try{const m=Math.max(0,Math.round(+o.mins||0)),dm=Math.max(0,Math.round(+o.dm||0)),sv=dm>0?Math.round(dm/60*(+o.rt||RATE)):0,P=[];
+if(m>0)P.push((UR?'کل ':'Total ')+(UR?durU(m):durR(m)));
+if(dm>0)P.push((UR?'رعایت ':'Discount ')+(UR?durU(dm):durR(dm)));
+P.push((UR?'خرچہ ':'Kharcha ')+rs(o.amt||0));
+if(sv>0)P.push('✔ '+rs(sv)+(UR?' بچ گئے':' bach gaye'));
+return P.join(' • ')}catch(e){return rs(o&&o.amt||0)}}
 function ntBody(k,f,o){try{const c=ntxGet(),sel=c[k]||'d',tt=tot(f),tw=twOf(f),HW={Cash:'نقد',JazzCash:'جاز کیش',Easypaisa:'ایزی پیسہ',Bank:'بینک',Aur:'دیگر'};
 const tpl=sel==='x'?String(c[k+'x']||'').slice(0,150):((NTXS[k]||[])[+String(sel).slice(1)-1]||'');
 if(!tpl)return '';
-const V={'{tub}':(tw&&tw.name)||'','{kh}':(f&&f.name)||'','{tar}':fmtD(o.date||today()),'{rs}':rs(o.amt||0),'{min}':String(o.mins||0),'{ghanta}':ntGhanta(o.mins),'{shuru}':o.start?urT(o.start):'','{khatm}':o.end?urT(o.end):'','{baqi}':rs(tt?tt.due:0),'{tareeq}':HW[o.how]||o.how||'','{note}':o.note||''};
+const V={'{tub}':(tw&&tw.name)||'','{kh}':(f&&f.name)||'','{tar}':fmtD(o.date||today()),'{rs}':rs(o.amt||0),'{min}':String(o.mins||0),'{ghanta}':ntGhanta(o.mins),'{shuru}':o.start?urT(o.start):'','{khatm}':o.end?urT(o.end):'','{baqi}':rs(tt?tt.due:0),'{tareeq}':HW[o.how]||o.how||'','{note}':o.note||'','{kul}':ntGhanta(o.mins),'{rayat}':(+o.dm||0)>0?ntGhanta(+o.dm):'کوئی نہیں','{bacha}':rs(Math.round((+o.dm||0)/60*(+o.rt||RATE)))};
 let b=tpl;for(const w in V)b=b.split(w).join(V[w]);return b}catch(e){return ''}}
 function ntPushF(f,k,o){try{if(ST.role!=='owner'||!f||!f.linkedUid)return;const tw=twOf(f),UR=BL()==='ur',mt={e:(o&&o.id)||'',o:(U&&U.uid)||'',n:uid()};
-if(k==='e'){const b=ntBody('e',f,o)||((tw&&tw.name?tw.name+' • ':'')+(o.mins?dur(o.mins)+(o.dm?' (−'+dur(o.dm)+')':'')+' • ':'')+rs(o.amt));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'💧 نئی پانی کی انٹری':'💧 New water entry',b,mt)}
+if(k==='e'){const b=ntBody('e',f,o)||((tw&&tw.name?tw.name+' • ':'')+ntEbody(o,UR));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'💧 نئی پانی کی انٹری':'💧 New water entry',b,mt)}
 else if(k==='p'){const b=ntBody('p',f,o)||((tw&&tw.name?tw.name+' • ':'')+rs(o.amt)+(o.how?' • '+o.how:''));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'💰 وصولی درج ہو گئی':'💰 Payment received',b,mt)}
 else{const b=ntBody('o',f,o)||((tw&&tw.name?tw.name+' • ':'')+'پرانا باقیہ: '+rs(o.amt));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'📜 پرانا باقیہ':'📜 Old balance added',b,mt)}}catch(e){}}
 function ntxCard(){const C=ntxGet(),T=(en,ur)=>BL()==='ur'?ur:en,opt=(k,v,tx)=>'<div class="ntxr'+((C[k]||'d')===v?' on':'')+'" onclick="ntxPick(\''+k+'\',\''+v+'\')"><span class="ntdot"></span><span class="nttx" dir="rtl">'+esc(tx)+'</span></div>';
@@ -1839,7 +1846,7 @@ const sec=(k,ic,lb)=>{let h='<div class="ntxs"><b>'+ic+' '+lb+'</b></div>'+opt(k
 (NTXS[k]||[]).forEach((tx,i)=>{h+=opt(k,'t'+(i+1),tx)});
 h+=opt(k,'x',T('✏️ Apna likha hua text','✏️ اپنا لکھا ہوا متن'))+'<div id="ntxcw'+k+'" class="'+((C[k]||'d')==='x'?'':'hide')+'" style="margin:2px 0 10px"><textarea id="ntxta'+k+'" rows="2" dir="rtl" maxlength="150" style="width:100%;box-sizing:border-box;font-family:var(--uf);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:calc(15px*var(--fs));background:var(--bg);line-height:1.9" placeholder="'+T('Apna text likhein…','اپنا متن لکھیں…')+'">'+esc(C[k+'x']||'')+'</textarea><button class="p" style="width:100%;margin-top:6px" onclick="ntxCx(\''+k+'\')">'+RB('Custom text save karein','اپنا متن محفوظ کریں')+'</button></div>';
 return h};
-return '<div class="card nt">'+BH('🔔 Notification text','🔔 نوٹیفکیشن کا متن')+'<div class="mut sm" style="margin:0 0 4px">'+RB('Jab aap entry, wasooli ya purana baqaya darj karte hain to kisan ko notification jati hai — har qisam ka text yahan chunein. Kuch na chunein to default text jayega. {rs} ki jagah raqam, {tar} ki jagah tareekh, {ghanta} ki jagah ghaantay+minutes khud aa jate hain.','جب آپ انٹری، وصولی یا پرانا باقیہ درج کرتے ہیں تو کسان کو اطلاع جاتی ہے — ہر قسم کا متن یہاں سے چنیں۔ کچھ نہ چنا ہو تو ڈیفالٹ متن جائے گا۔ {rs} کی جگہ رقم، {tar} کی جگہ تاریخ، {ghanta} کی جگہ گھنٹے اور منٹ خود آ جاتے ہیں۔')+'</div>'
+return '<div class="card nt">'+BH('🔔 Notification text','🔔 نوٹیفکیشن کا متن')+'<div class="mut sm" style="margin:0 0 4px">'+RB('Jab aap entry, wasooli ya purana baqaya darj karte hain to kisan ko notification jati hai — har qisam ka text yahan chunein. Kuch na chunein to default text jayega. {rs} ki jagah raqam, {tar} ki jagah tareekh, {ghanta} ki jagah ghaantay+minutes khud aa jate hain. Naye: {kul} = total waqt, {rayat} = rayaat, {bacha} = bachi raqam.','جب آپ انٹری، وصولی یا پرانا باقیہ درج کرتے ہیں تو کسان کو اطلاع جاتی ہے — ہر قسم کا متن یہاں سے چنیں۔ کچھ نہ چنا ہو تو ڈیفالٹ متن جائے گا۔ {rs} کی جگہ رقم، {tar} کی جگہ تاریخ، {ghanta} کی جگہ گھنٹے اور منٹ خود آ جاتے ہیں۔ نئے: {kul} = کل وقت، {rayat} = رعایت، {bacha} = بچنے والی رقم۔')+'</div>'
 +sec('e','💧',RB('Nayi pani entry ka text','پانی کی نئی انٹری کا متن'))
 +sec('p','💰',RB('Wasooli ka text','ادائیگی (وصولی) کا متن'))
 +sec('o','📜',RB('Purana baqaya ka text','پرانے باقیے کا متن'))+'</div>'}
@@ -1912,7 +1919,7 @@ if(!ne.length&&!np.length&&!no.length)return;
 try{if(U&&FS&&d.ownerUid){const _w=function(x){try{if(x&&x.id)FS.collection('ntdl').add({o:d.ownerUid,f:U.uid,e:x.id,t:Date.now()}).catch(function(){})}catch(e){}};ne.forEach(_w);np.forEach(_w);no.forEach(_w)}}catch(e){}
 const UR=BL()==='ur',tw=d.twName||'';
 try{ntTone()}catch(tE){}
-if(ne.length){const e=ne[ne.length-1],bd=e.ntx||((tw?tw+' \u2022 ':'')+(e.mins?dur(e.mins)+' \u2022 ':'')+rs(e.amt));
+if(ne.length){const e=ne[ne.length-1],bd=e.ntx||((tw?tw+' \u2022 ':'')+ntEbody(e,UR));
 if(document.hidden)ntShow(UR?'\u{1F4A7} \u0646\u0626\u06CC \u067E\u0627\u0646\u06CC \u06A9\u06CC \u0627\u0646\u0679\u0631\u06CC':'\u{1F4A7} New water entry',bd,'e'+frId);
 else try{toast((UR?'\u{1F4A7} Malik ne nayi pani entry dali \u2014 ':'\u{1F4A7} New water entry \u2014 ')+rs(e.amt))}catch(e2){}}
 if(np.length){const p2=np[np.length-1],bd=p2.ntx||((tw?tw+' \u2022 ':'')+rs(p2.amt)+(p2.how?' \u2022 '+p2.how:''));
@@ -2625,7 +2632,7 @@ const fail=()=>{try{if(btn)btn.textContent='▶'}catch(e){}toast(BT(navigator.on
 gv().then(got).catch(()=>gv({source:'server'}).then(got).catch(fail))}catch(e){try{if(btn)btn.textContent='▶'}catch(e){}}}}
 
 /* Version number (Settings ke "Version v__" ke liye). v1.1.0 se version scheme badal gayi: ab semver-style (1.1.0, 1.1.1, 1.2.0 …). Feature-announcement popup v62 se mukammal band — ab koi update popup nahi aata. */
-const APPV='1.3.33';
+const APPV='1.3.34';
 
 /* Long-press par text-selection aur context-menu band (v62) — input/textarea mein paste ka menu chalta rehta hai */
 document.addEventListener('contextmenu',function(e){var t=e.target;try{if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return}catch(_){}e.preventDefault()},false);
