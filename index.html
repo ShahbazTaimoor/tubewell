@@ -78,6 +78,30 @@ html,body{touch-action:pan-x pan-y}input,select,textarea{font-size:16px}
 .tlM::after{content:'';flex:1;height:1px;background:var(--line)}
 .tlMT{display:flex;gap:10px;white-space:nowrap}
 .tlMT i{font-style:normal;font-weight:700;font-size:calc(10.5px*var(--fs));color:var(--mut)}
+/* v1.3.33 discount panel + chips */
+.dcw{background:linear-gradient(180deg,#EAF4FB,#DCEBF8);border:1px solid #C7DFF0;border-radius:16px;padding:12px 12px 11px;margin-bottom:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 8px rgba(11,60,107,.06)}
+html[data-th=raat] .dcw{background:linear-gradient(180deg,#17303F,#122634);border-color:#26424F;box-shadow:none}
+.dcw>label{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:calc(13px*var(--fs));font-weight:800;color:var(--ink)}
+.dcsub{margin-bottom:0}
+.dcsel{position:relative;display:flex;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:50px;padding:0 34px 0 43px;box-shadow:0 2px 5px rgba(11,60,107,.08)}
+.dcsel svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--g);pointer-events:none}
+.dcsel select{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;font-weight:800;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;padding:0;width:100%}
+.dcar{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:5.5px solid transparent;border-right:5.5px solid transparent;border-top:7px solid var(--mut);pointer-events:none}
+.dclab{font-size:calc(12px*var(--fs));color:var(--mut);font-weight:800;text-align:center;margin-top:5px}
+.dchint{margin:9px 2px 0;color:var(--mut);font-size:calc(12px*var(--fs));line-height:1.55}
+.dcbreak{margin-top:10px;background:var(--rb);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:10px 12px;color:var(--rc);font-weight:800;font-size:calc(13px*var(--fs));line-height:1.7}
+.dcsave{display:inline-block;margin-top:6px;background:rgba(15,122,64,.14);color:inherit;border-radius:99px;padding:3px 11px;font-size:calc(11.5px*var(--fs));font-weight:800}
+.dcchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.dcchip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:calc(12.5px*var(--fs));font-weight:700;font-family:inherit}
+.dcchip.on{background:var(--g);border-color:var(--g);color:#fff}
+.stt.dcT{background:linear-gradient(180deg,#E7F6EE,#D9F0E4);border-color:#BFE3CF}
+.stt.dcT .ci{background:#CDEBD9;color:#0A6B3C}
+html[data-th=raat] .stt.dcT{background:rgba(31,175,85,.14);border-color:rgba(31,175,85,.4)}
+html[data-th=raat] .stt.dcT .ci{background:rgba(31,175,85,.25);color:#7BD8A4}
+.tlChip.dcChip{background:#E7F6EE;border-color:#8FCBAA;color:#0A6B3C}
+html[data-th=raat] .tlChip.dcChip{background:rgba(31,175,85,.14);border-color:rgba(31,175,85,.4);color:#7BD8A4}
+.wvdc{display:inline-block;margin-top:5px;background:#E7F6EE;color:#0A6B3C;border:1px dashed #8FCBAA;border-radius:9px;padding:3px 9px;font-size:calc(11px*var(--fs));font-weight:800}
+.dcline{margin:0 0 8px;background:#E7F6EE;border:1px solid #BFE3CF;border-radius:12px;padding:8px 12px;color:#0A6B3C;font-weight:800;font-size:calc(12.5px*var(--fs))}
 .tlR{display:flex;gap:10px;margin-bottom:8px}
 .tlD{width:44px;flex:none;text-align:center;padding-top:9px}
 .tlD b{display:block;font-size:calc(16px*var(--fs));font-weight:800;line-height:1.25;color:var(--wtx,var(--ink))}
@@ -835,7 +859,7 @@ const dur=m=>ST.lang==='en'?durE(m):ST.lang==='ur'?durU(m):durR(m);
 const durE=m=>{if(m<=0)return'0 min';const h=Math.floor(m/60),r=m%60;return (h?(h===1?'1 hr':h+' hrs'):'')+(h&&r?' ':'')+(r?r+' min':'')};
 const t12=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);const a=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+a};
 const mins=(s,e)=>{if(!s||!e)return 0;const a=s.split(':'),b=e.split(':');let m=(b[0]*60+ +b[1])-(a[0]*60+ +a[1]);if(m<0)m+=1440;return m};
-const tot=f=>{const bill=f.entries.reduce((a,e)=>a+e.amt,0),old=(f.olds||[]).reduce((a,o)=>a+o.amt,0),paid=f.pays.reduce((a,p)=>a+p.amt,0),mn=f.entries.reduce((a,e)=>a+e.mins,0);return{bill,old,paid,mn,due:bill+old-paid}};
+const tot=f=>{const bill=f.entries.reduce((a,e)=>a+e.amt,0),old=(f.olds||[]).reduce((a,o)=>a+o.amt,0),paid=f.pays.reduce((a,p)=>a+p.amt,0),mn=f.entries.reduce((a,e)=>a+e.mins,0),dm=f.entries.reduce((a,e)=>a+(e.dm||0),0),dsv=f.entries.reduce((a,e)=>a+(e.dm||0)/60*(e.rt||RATE),0);return{bill,old,paid,mn,dm,dsv:Math.round(dsv),due:bill+old-paid}};
 const dueP=t=>`<span class="pill ${t.due>0?'r':''}">${t.due>0?BT('Baqaya ')+rs(t.due):t.due<0?BT('Ziada ')+rs(-t.due):BT('Hisab saaf')}</span>`;
 
 let hf='all';
@@ -893,7 +917,7 @@ const d=+o.date.slice(8),mo=MN[+o.date.slice(5,7)-1],first=(d+' '+mo)!==pd;pd=d+
 let ic,cls,tit,alt,sub='';
 if(p){ic='💰';cls='tlP';tit=BT('Wasooli');alt=tit;sub=(hwIc(o.how)||'')+'<b class="tlChip">'+esc(o.how||'Cash')+'</b>'}
 else if(od){ic='📜';cls='tlO';tit=BT('Purana baqaya');alt=tit;sub=(o.note&&o.note!=='Pichle saal ka baqaya')?'<span class="tlNote">'+esc(o.note)+'</span>':''}
-else{ic='💧';cls='tlE';tit='<bdi>'+(UR?tlTur(o.start,o.end):tlT12(o.start,o.end))+'</bdi>';alt=(UR?tlTur(o.start,o.end):tlT12(o.start,o.end));sub='<b class="tlChip">⏱ '+dur(o.mins)+'</b>'+(o.note?'<span class="tlNote">'+esc(o.note)+'</span>':'')}
+else{ic='💧';cls='tlE';tit='<bdi>'+(UR?tlTur(o.start,o.end):tlT12(o.start,o.end))+'</bdi>';alt=(UR?tlTur(o.start,o.end):tlT12(o.start,o.end));sub='<b class="tlChip">⏱ '+dur(o.mins)+'</b>'+(o.dm?'<b class="tlChip dcChip">🏷 −'+dur(o.dm)+'</b>':'')+(o.note?'<span class="tlNote">'+esc(o.note)+'</span>':'')}
 const eo=p?`editP('${o.id}')`:od?`editO('${o.id}')`:`open_('${f.id}','${o.id}');window.scrollTo(0,0)`,dx=`${p?'delP':od?'delO':'delE'}('${o.id}')`;
 h+=`<div class="tlR ${p?'weG':od?'weA':'weB'}"><div class="tlD${first?'':' tlDs'}"><b>${d}</b><span>${mnm(+o.date.slice(5,7)-1)}</span></div><div class="tlC ${cls}" role="button" tabindex="0" aria-label="${esc(alt)}" onclick="tlTog(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tlTog(this)}"><div class="tlr2"><span class="tlI">${ic}</span><div class="tlT"><b>${tit}</b>${sub?'<span class="tlS">'+sub+'</span>':''}</div><div class="tlA"><b class="tlAmt${p?' pos':''}"><bdi>${p?'− ':''}${rs(o.amt)}</bdi></b>${ST.role==='owner'?tickFor(o.id):''}<span class="tlBal${r.run>0?' neg':''}">${BT('Baqaya ')}<bdi>${rs(r.run)}</bdi></span></div></div><button class="tlX" aria-label="${esc(alt)} — ${BT('Edit')} / ${BT('Delete')}" onclick="event.stopPropagation();tlTog(this.parentElement)"><i></i><i></i><i></i></button>${p&&o.img?'<img class="ph" data-pid="'+o.img+'" onclick="event.stopPropagation();viewPh(this)">':''}<div class="ac"><button class="s mini" onclick="event.stopPropagation();${eo}">✎ ${BT('Edit')}</button><button class="d mini" onclick="event.stopPropagation();${dx}">🗑 ${BT('Delete')}</button></div></div></div>`});return h}
 function open_(id,ed){const nv=cur!==id||view!=='home';cur=id;eid=ed||null;view='home';navR();pushS('k');const f=db.farmers.find(x=>x.id===id);if(!f){if(nv)try{window.scrollTo(0,0)}catch(e){}return home()}const t=tot(f),E=eid?f.entries.find(x=>x.id===eid):null,oc=(U&&f.linkedUid)?chatCid(U.uid,f.linkedUid):'',ou=oc?unFor(oc):0;
@@ -906,16 +930,16 @@ ${f.fcode?fcCard(f):''}
 <div class="card sblue band"><div class="cband cb-blue"><span class="bi">💧</span><h2>Is kisan ka poora hisab</h2></div><div class="cbody"><div class="stg">
 <div class="stt"><i class="ci">${IC.clk}</i><div><span>Total time</span><b>${dur(t.mn)||'0 min'}</b></div></div><div class="stt gn"><i class="ci">${IC.coin}</i><div><span>Total paisay</span><b>${rs(t.bill)}</b></div></div>
 <div class="stt rs"><i class="ci">${IC.scr}</i><div><span>Purana baqaya</span><b>${rs(t.old)}</b></div></div><div class="stt gn"><i class="ci">${IC.ok}</i><div><span>Wasool hua</span><b class="pos">${rs(t.paid)}</b></div></div>
-<div class="stt rd"><i class="ci">${IC.coin}</i><div><span>Baqaya (kul)</span><b style="font-size:calc(20px*var(--fs));color:${t.due>0?'var(--red)':'var(--g)'}">${rs(t.due)}</b></div></div></div>
-<div class="bar"><i style="width:${pct}%"></i></div><div class="mut sm">${pct}% wasool • ${f.entries.length} entries</div></div></div>
+${t.dm?'<div class="stt dcT" style="grid-column:span 2"><i class="ci">🏷</i><div><span>Discount (total)</span><b>−'+dur(t.dm)+' • '+rs(t.dsv)+' saved</b></div></div>':''}<div class="stt rd"><i class="ci">${IC.coin}</i><div><span>Baqaya (kul)</span><b style="font-size:calc(20px*var(--fs));color:${t.due>0?'var(--red)':'var(--g)'}">${rs(t.due)}</b></div></div></div>
+<div class="bar"><i style="width:${pct}%"></i></div><div class="mut sm">${pct}% wasool • ${f.entries.length} entries${t.dm?' • 🏷 discount '+dur(t.dm):''}</div></div></div>
 <div class="row" style="margin-bottom:12px"><button class="p" onclick="sheet()">🖼 Hisab ki tasveer</button><button class="s" onclick="sendS()">📝 Message</button></div><div id="sbox"></div>
 <button class="s kclose" style="width:100%;margin:0 0 12px" onclick="settleAsk()">🧺 ${BT('Fasal khatam — khata band karein')}</button>
 <div class="card fc" id="fm"><div class="fh" data-d="🚰"><i class="ic">💧</i><div><h2>${E?'✎ Entry edit karein':'Pani ki nayi entry'}</h2><small>Apna pani ka bill yahan enter karein</small></div></div><div class="fb">
 <div class="f"><label>Date</label><div class="fi">${IC.cal}<input id="ed" type="date" value="${E?E.date:today()}"></div></div>
 <div class="row"><div class="f"><label>Pani shuru (time)</label><div class="fi">${IC.clk}<input id="es" type="time" value="${E?E.start:''}" oninput="pv()"></div><button class="s mini" onclick="$('es').value=nowT();pv()">Abhi</button></div>
 <div class="f"><label>Pani khatam (time)</label><div class="fi">${IC.clk}<input id="ee" type="time" value="${E?E.end:''}" oninput="pv()"></div><button class="s mini" onclick="$('ee').value=nowT();pv()">Abhi</button></div></div>
-<div class="f"><label>💧 ${BT('Water Rate')}</label><div class="rrate">${IC.coin}<span class="rpre">Rs</span><input id="er" type="number" inputmode="numeric" min="1" step="1" value="${E?(E.rt||RATE):RATE}" oninput="pv()"><span class="runit">${BT('fi ghanta')}</span></div><div class="rhint" id="rhint">${BT('Ye rate sirf is entry par lage ga — baqi entries normal rate par')}</div></div><div class="prev"><span>Total time: <span id="pt">—</span></span><span id="pa">Rs 0</span></div>
-<div class="f"><label>Note (marzi)</label><div class="fi">${IC.pen}<input id="en" placeholder="Jaise: gandum ka pani" value="${esc(E?E.note:'')}"></div></div>
+<div class="f"><label>💧 ${BT('Water Rate')}</label><div class="rrate">${IC.coin}<span class="rpre">Rs</span><input id="er" type="number" inputmode="numeric" min="1" step="1" value="${E?(E.rt||RATE):RATE}" oninput="pv()"><span class="runit">${BT('fi ghanta')}</span></div><div class="rhint" id="rhint">${BT('Ye rate sirf is entry par lage ga — baqi entries normal rate par')}</div></div><div class="prev"><span id="ptl">Total time: <span id="pt">—</span></span><span id="pa">Rs 0</span></div>
+<div class="f dcw"><label>🏷 Discount (optional)</label><div class="dcchips"><button type="button" class="dcchip" data-h="0" data-m="15" onclick="dcSet(0,15)">15 min</button><button type="button" class="dcchip" data-h="0" data-m="30" onclick="dcSet(0,30)">30 min</button><button type="button" class="dcchip" data-h="0" data-m="45" onclick="dcSet(0,45)">45 min</button><button type="button" class="dcchip" data-h="1" data-m="0" onclick="dcSet(1,0)">1 hr</button><button type="button" class="dcchip" data-h="1" data-m="30" onclick="dcSet(1,30)">1 hr 30 min</button></div><div class="row"><div class="f dcsub"><div class="dcsel">${IC.clk}<select id="dch" onchange="pv()">${(()=>{const h=E?Math.floor((E.dm||0)/60):0;let o='';for(let i=0;i<=10;i++)o+='<option'+(i===h?' selected':'')+'>'+i+'</option>';return o})()}</select><i class="dcar"></i></div><span class="dclab">Hours (1–10)</span></div><div class="f dcsub"><div class="dcsel">${IC.clk}<select id="dcm" onchange="pv()">${(()=>{const m=E?((E.dm||0)%60):0;let o='';for(let i=0;i<=60;i++)o+='<option'+(i===m?' selected':'')+'>'+i+'</option>';return o})()}</select><i class="dcar"></i></div><span class="dclab">Minutes (1–60)</span></div></div><div class="dcbreak" id="dcbk" style="display:none"></div><div class="dchint">Ye waqt is entry say kam ho jae ga — farmer side aur account image par bhi nazar aae ga.</div></div>
 <button class="sb" onclick="addE()">${IC.sv}<span>${E?'Tabdeeli save karein':'Entry save karein'}</span></button>${E?'<button class="s" style="width:100%;margin-top:8px" onclick="open_(cur)">Cancel</button>':''}</div></div>
 <div class="card fc gd"><div class="fh" data-d="📜"><i class="ic">📜</i><div><h2>Purana Baqaya</h2><small>Ye pichla baqaya hai jo is kisan se lena hai, yahan likhein. Ye kul baqaya mein jud jayega.</small></div></div><div class="fb">
 <div class="row"><div class="f"><label>Rakam</label><div class="fi">${IC.coin}<input id="orm" type="number" inputmode="numeric" placeholder="Rs"></div></div><div class="f"><label>Date</label><div class="fi">${IC.cal}<input id="od" type="date" value="${today()}"></div></div></div>
@@ -965,12 +989,19 @@ if(t.due>0){const ob={id:uid(),date:today(),amt:t.due,note:''};f.olds=[ob];ntPus
 if(t.due<0)f.pays=[{id:uid(),date:today(),amt:-t.due,how:'Aur'}];
 try{$('em').remove()}catch(e){}save();ding();toast(BT('Khata band ho gaya — naya khata shuru ho gaya'));open_(cur)}
 
-function pv(){const r=Math.round(+$('er').value||0),m=mins($('es').value,$('ee').value);$('pt').textContent=m?dur(m):'—';$('pa').textContent=rs(m/60*r);const h=$('rhint');if(h)h.style.display=(r>0&&r!==RATE)?'block':'none'}
+function pv(){const r=Math.round(+$('er').value||0),m=mins($('es').value,$('ee').value),dhs=$('dch'),dms=$('dcm'),dc=((dhs?Math.round(+dhs.value||0):0))*60+((dms?Math.round(+dms.value||0):0)),bl=Math.max(m-dc,0),sv=Math.round(Math.min(dc,Math.max(m,0))/60*r),bk=$('dcbk');
+if(bk){bk.style.display=dc>0?'block':'none';if(dc>0)bk.innerHTML='Total '+dur(m)+' − '+dur(dc)+' discount → '+dur(bl)+' payable • '+rs(Math.round(bl/60*r))+(dc>=m&&m>0?'<br>⚠ Discount total time say kam hona chahiye':'<br><span class="dcsave">✔ '+rs(sv)+' bach gaye</span>')}
+document.querySelectorAll('#fm .dcchip').forEach(b=>b.classList.toggle('on',(Math.round(+b.dataset.h||0)===(dhs?Math.round(+dhs.value||0):0))&&(Math.round(+b.dataset.m||0)===(dms?Math.round(+dms.value||0):0))));
+const tl=$('ptl');if(tl)tl.innerHTML=dc>0?('Total: <b>'+(m?dur(m):'—')+'</b> • Discount: <b>−'+dur(dc)+'</b> • Billable: <b>'+dur(bl)+'</b>'):('Total time: '+(m?dur(m):'—'));
+$('pa').textContent=rs(Math.round(bl/60*r));const h=$('rhint');if(h)h.style.display=(r>0&&r!==RATE)?'block':'none'}
+function dcSet(h,m){const a=$('dch'),b=$('dcm');if(a)a.value=h;if(b)b.value=m;pv()}
 const F=()=>db.farmers.find(x=>x.id===cur);
 function addE(){const s=$('es').value,e=$('ee').value,d=$('ed').value;if(!d||!s||!e){alert('Date, shuru aur khatam time likhein');return}
 const m=mins(s,e);if(!m){alert('Shuru aur khatam time ek jaisa hai');return}
-const rt=Math.round(+$('er').value||0);if(!(rt>0)){alert('Sahi rate likhein');return}const o={date:d,start:s,end:e,mins:m,amt:Math.round(m/60*rt),rt:rt,note:$('en').value.trim()},f=F();
-const ex=eid&&f.entries.find(z=>z.id===eid);if(ex)Object.assign(ex,o);else{const _i=uid();o.id=_i;ntPushF(f,'e',o);f.entries.push(o)}save();ding();open_(cur)}
+const rt=Math.round(+$('er').value||0);if(!(rt>0)){alert('Sahi rate likhein');return}
+const dhs=$('dch'),dms=$('dcm'),dc=((dhs?Math.round(+dhs.value||0):0))*60+((dms?Math.round(+dms.value||0):0));if(dc>=m){alert('Discount total time say kam hona chahiye');return}
+const f=F();const ex=eid&&f.entries.find(z=>z.id===eid);const o={date:d,start:s,end:e,mins:m,dm:dc,amt:Math.round((m-dc)/60*rt),rt:rt,note:ex?(ex.note||''):''};
+if(ex)Object.assign(ex,o);else{const _i=uid();o.id=_i;ntPushF(f,'e',o);f.entries.push(o)}save();ding();open_(cur)}
 let payBusy=false;
 async function addP(){if(payBusy)return;payBusy=true;try{await addP_()}finally{payBusy=false}}
 async function addP_(){const a=Math.round(+$('pm').value);if(!(a>0)){alert('Sahi rakam likhein');return}
@@ -995,8 +1026,8 @@ function editP(id){const o=F().pays.find(x=>x.id===id);if(!o)return;modal(`<div 
 function svPay(id){const a=Math.round(+$('m_o').value),d=$('m_d').value;if(!(a>0)){alert('Sahi rakam likhein');return}if(!d){alert('Sahi tareekh chunein');return}const o=F().pays.find(x=>x.id===id);if(!o)return;o.amt=a;o.date=d;o.how=$('m_h').value;$('em').remove();save();ding();open_(cur);toast('Tabdeeli save ho gayi')}
 function stmt(f){const t=tot(f),E=[...f.entries].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)),P=[...f.pays].sort((a,b)=>a.date.localeCompare(b.date)),EN=ST.lang==='en',DM=m=>EN?durE(m):durU(m);
 let s='*'+ST.name+' - '+BT('Hisab')+'*\n'+BT('Kisan')+': '+f.name+(ST.tws.length>1?'\n'+BT('Tubewell')+': '+twOf(f).name:'')+'\n'+BT('Tareekh')+': '+fmtD(today())+'\n\n*'+BT('Pani ki entries')+'*\n';
-s+=E.length?E.map((e,i)=>(i+1)+') '+fmtD(e.date)+' | '+t12(e.start)+' → '+t12(e.end)+' | '+DM(e.mins)+' | '+rs(e.amt)).join('\n'):BT('Koi entry nahi');
-s+='\n\n'+BT('Total time')+': '+(DM(t.mn)||'0 min')+'\n'+BT('Total paisay')+': '+rs(t.bill)+' ('+rs(RATE)+' '+BT('fi ghanta')+')'+(t.old?'\n'+BT('Purana baqaya')+': '+rs(t.old):'')+'\n\n*'+BT('Wasooli (jama)')+'*\n';
+s+=E.length?E.map((e,i)=>(i+1)+') '+fmtD(e.date)+' | '+t12(e.start)+' → '+t12(e.end)+' | '+DM(e.mins)+(e.dm?' | 🏷 −'+DM(e.dm):'')+' | '+rs(e.amt)).join('\n'):BT('Koi entry nahi');
+s+='\n\n'+BT('Total time')+': '+(DM(t.mn)||'0 min')+(t.dm?'\n'+BT('Discount')+': −'+DM(t.dm)+' ('+rs(t.dsv)+')':'')+'\n'+BT('Total paisay')+': '+rs(t.bill)+' ('+rs(RATE)+' '+BT('fi ghanta')+')'+(t.old?'\n'+BT('Purana baqaya')+': '+rs(t.old):'')+'\n\n*'+BT('Wasooli (jama)')+'*\n';
 s+=P.length?P.map((p,i)=>(i+1)+') '+fmtD(p.date)+' | '+rs(p.amt)).join('\n'):BT('Abhi koi wasooli nahi');
 return s+'\n\n'+BT('Total jama')+': '+rs(t.paid)+'\n*'+BT('Baqaya')+': '+rs(t.due)+'*'}
 function sendS(){$('sbox').innerHTML='<div class="card"><h2>Hisab ka message</h2><textarea id="stx" readonly rows="12" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font:inherit;font-size:calc(13px*var(--fs))"></textarea><div class="row" style="margin-top:10px"><button class="p" onclick="wa()">WhatsApp</button><button class="s" onclick="sh()">Share</button><button class="s" onclick="cp()">Copy</button></div></div>';$('stx').value=trT(stmt(F()));$('sbox').scrollIntoView({behavior:'smooth'})}
@@ -1021,7 +1052,7 @@ const HW={Cash:'نقد',JazzCash:'جاز کیش',Easypaisa:'ایزی پیسہ',B
 const got=await Promise.all(P.filter(p=>p.img).map(async p=>{let d=await phGet(p.img);if(!d&&U&&FS){try{const sn=await FS.collection('users').doc(U.uid).collection('photos').doc(p.img).get();if(sn.exists)d=sn.data().d}catch(e){}}
 if(d){const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=d});if(im)return{p,im}}return null}));got.forEach(g=>g&&PH.push(g));
 const W=1080,M=24,RH=72,nE=Math.max(E.length,1),nP=Math.max(P.length,1);
-const H=380+70+(nE+2)*RH+40+70+(nP+2)*RH+40+270+90+(t.old>0?58:0)+(PH.length?100+Math.ceil(PH.length/3)*396:0);
+const H=380+70+(nE+2)*RH+(t.dm>0?RH:0)+40+70+(nP+2)*RH+40+270+90+(t.old>0?58:0)+(t.dm>0?58:0)+(PH.length?100+Math.ceil(PH.length/3)*396:0);
 const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.direction='rtl';
 const FF='"TkNum","Geeza Pro","Noto Naskh Arabic","Noto Nastaliq Urdu","Droid Arabic Naskh","Segoe UI",Arial,sans-serif';
 const font=(sz,b)=>{x.font=(b?'bold ':'')+sz+'px '+FF};
@@ -1033,11 +1064,11 @@ x.fillStyle=CM;font(32);x.fillText([f.phone&&'فون: '+f.phone,f.addr&&'رہا�
 x.textAlign='left';x.fillText('تاریخ: '+fmtD(today()),M,285);
 const tbl=(y,title,cols,heads,rows,tr,empty,C2)=>{x.textAlign='right';x.fillStyle=C2?C2.t:CI;font(40,1);x.fillText(title,W-M,y+48);y+=70;
 const row=(cells,bg,fg,b)=>{x.fillStyle=bg;x.fillRect(M,y,W-2*M,RH);x.strokeStyle=C2?C2.l:CL;x.lineWidth=2;x.strokeRect(M,y,W-2*M,RH);x.fillStyle=fg;font(b?30:28,b);x.textAlign='center';
-if(typeof cells==='string'){x.fillText(cells,W/2,y+RH/2+12)}else{let r=W-M;cols.forEach((cl,i)=>{x.fillText(cells[i]||'',r-cl/2,y+RH/2+12);r-=cl;if(i<cols.length-1){x.beginPath();x.moveTo(r,y);x.lineTo(r,y+RH);x.stroke()}})}y+=RH};
+if(typeof cells==='string'){x.fillText(cells,W/2,y+RH/2+12)}else{let r=W-M;cols.forEach((cl,i)=>{const cv=cells[i]||'';if(Array.isArray(cv)){x.fillStyle=CI;font(26,1);x.fillText(cv[0],r-cl/2,y+29);x.fillStyle='#0F7A40';font(21,1);x.fillText(cv[1],r-cl/2,y+56)}else{x.fillStyle=fg;font(b?30:28,b);x.fillText(cv,r-cl/2,y+RH/2+12)}r-=cl;if(i<cols.length-1){x.beginPath();x.moveTo(r,y);x.lineTo(r,y+RH);x.stroke()}})}y+=RH};
 row(heads,C2?C2.h:TH[th].ig,'#fff',1);
 if(rows.length)rows.forEach((r,i)=>row(r,C2?(i%2?C2.r2:C2.r1):(i%2?CS:'#fff'),CI));else row(empty,'#fff',CM);
-row(tr,C2?C2.tr:TH[th].il,C2?C2.tf:TH[th].ig,1);return y};
-let y=tbl(380,'پانی کا حساب',[160,150,150,370,202],['تاریخ','شروع','ختم','گھنٹے','پیسے'],E.map(e=>[fmtD(e.date),urT(e.start),urT(e.end),durU(e.mins),rs0(e.amt)]),['کل','','',durU(t.mn),rs0(t.bill)],'ابھی کوئی اندراج نہیں',PB);
+const trs=(Array.isArray(tr)&&tr.length&&Array.isArray(tr[0]))?tr:[tr];trs.forEach(rr=>row(rr,C2?C2.tr:TH[th].il,C2?C2.tf:TH[th].ig,1));return y};
+let y=tbl(380,'پانی کا حساب',[160,150,150,370,202],['تاریخ','شروع','ختم','گھنٹے','پیسے'],E.map(e=>[fmtD(e.date),urT(e.start),urT(e.end),(e.dm?[durU(e.mins-e.dm),'−'+durU(e.dm)+' رعایت']:durU(e.mins)),rs0(e.amt)]),(t.dm>0?[['رعایت','','','− '+durU(t.dm),'− '+rs0(t.dsv)],['کل','','',durU(t.mn-t.dm),rs0(t.bill)]]:[['کل','','',durU(t.mn),rs0(t.bill)]]),'ابھی کوئی اندراج نہیں',PB);
 y=tbl(y+40,'ادائیگیاں (جمع کی گئی رقم)',[300,300,432],['تاریخ','طریقہ','رقم'],P.map(p=>[fmtD(p.date),HW[p.how]||'نقد',rs0(p.amt)]),['کل جمع','',rs0(t.paid)],'ابھی کوئی ادائیگی نہیں',PG);
 if(PH.length){y+=40;x.textAlign='right';x.fillStyle=CI;font(40,1);x.fillText('ادائیگی کے ثبوت',W-M,y+48);y+=70;
 PH.forEach((q,i)=>{const col=i%3,gx=W-M-320-col*356,gy=y+Math.floor(i/3)*396,k=Math.max(320/q.im.width,320/q.im.height),w=q.im.width*k,h=q.im.height*k;
@@ -1045,10 +1076,10 @@ x.save();x.beginPath();x.roundRect(gx,gy,320,320,20);x.clip();x.drawImage(q.im,g
 x.strokeStyle=CL;x.lineWidth=2;x.beginPath();x.roundRect(gx,gy,320,320,20);x.stroke();
 x.textAlign='center';x.fillStyle=CI;font(26,1);x.fillText(fmtD(q.p.date)+'  •  '+rs0(q.p.amt),gx+160,gy+358)});
 y+=Math.ceil(PH.length/3)*396-20}
-y+=40;x.fillStyle='#FCF5E1';x.beginPath();x.roundRect(M,y,W-2*M,250+(t.old>0?58:0),24);x.fill();x.strokeStyle='#E5D3A0';x.lineWidth=2;x.stroke();
-const L=[['کل وقت',durU(t.mn)],['کل رقم',rs0(t.bill)],...(t.old>0?[['پچھلا باقی',rs0(t.old)]]:[]),['جمع شدہ رقم',rs0(t.paid)],[t.due>=0?'باقی رقم':'زائد رقم',rs0(Math.abs(t.due))]];
+y+=40;x.fillStyle='#FCF5E1';x.beginPath();x.roundRect(M,y,W-2*M,250+(t.old>0?58:0)+(t.dm>0?58:0),24);x.fill();x.strokeStyle='#E5D3A0';x.lineWidth=2;x.stroke();
+const L=[['کل وقت',durU(t.mn)],...(t.dm>0?[['رعایت','− '+durU(t.dm)+'  ('+rs0(t.dsv)+' کم)']]:[]),['کل رقم',rs0(t.bill)],...(t.old>0?[['پچھلا باقی',rs0(t.old)]]:[]),['جمع شدہ رقم',rs0(t.paid)],[t.due>=0?'باقی رقم':'زائد رقم',rs0(Math.abs(t.due))]];
 L.forEach((l,i)=>{const yy=y+58+i*58,last=i==L.length-1;font(last?46:36,last);x.fillStyle=CI;x.textAlign='right';x.fillText(l[0],W-M-30,yy);x.fillStyle=last?(t.due>0?CR:TH[th].ig):CI;x.textAlign='left';x.fillText(l[1],M+30,yy)});
-x.fillStyle=CM;x.textAlign='center';font(26);x.fillText(ST.urdu+' ایپ',W/2,y+250+(t.old>0?58:0)+50);return c}
+x.fillStyle=CM;x.textAlign='center';font(26);x.fillText(ST.urdu+' ایپ',W/2,y+250+(t.old>0?58:0)+(t.dm>0?58:0)+50);return c}
 function sRender(u){$('sbox').innerHTML='<div class="card"><h2>Hisab ki tasveer</h2><img src="'+u+'" style="width:100%;border-radius:10px;border:1px solid var(--line)"><button class="p" style="width:100%;margin-top:10px;background:#1FAF55" onclick="shWA()">WhatsApp par bhejein</button><button class="s" style="width:100%;margin-top:8px" onclick="dlImg()">Tasveer download karein</button><div class="mut sm" style="margin-top:8px">'+(IOS?'Download ke liye share list mein "Save Image" chunein.<br>':'')+''+(IOS?'Chat khulne par tasveer message box mein Paste karein (tasveer copy ho chuki hoti hai).':'Tasveer save ho jati hai aur us kisan ki chat khulti hai. Chat mein Gallery se tasveer bhejein.')+'</div></div>'}
 async function sheet(){const f=F();let k=null;try{k=JSON.stringify([f,th,ST.lang,ST.urdu,RATE,today(),ST.tws])}catch(e){}
 if(k&&window._sc&&window._sc.k===k){window._b=window._sc.b;sRender(window._sc.u);return}
@@ -1800,7 +1831,7 @@ if(!tpl)return '';
 const V={'{tub}':(tw&&tw.name)||'','{kh}':(f&&f.name)||'','{tar}':fmtD(o.date||today()),'{rs}':rs(o.amt||0),'{min}':String(o.mins||0),'{ghanta}':ntGhanta(o.mins),'{shuru}':o.start?urT(o.start):'','{khatm}':o.end?urT(o.end):'','{baqi}':rs(tt?tt.due:0),'{tareeq}':HW[o.how]||o.how||'','{note}':o.note||''};
 let b=tpl;for(const w in V)b=b.split(w).join(V[w]);return b}catch(e){return ''}}
 function ntPushF(f,k,o){try{if(ST.role!=='owner'||!f||!f.linkedUid)return;const tw=twOf(f),UR=BL()==='ur',mt={e:(o&&o.id)||'',o:(U&&U.uid)||'',n:uid()};
-if(k==='e'){const b=ntBody('e',f,o)||((tw&&tw.name?tw.name+' • ':'')+(o.mins?dur(o.mins)+' • ':'')+rs(o.amt));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'💧 نئی پانی کی انٹری':'💧 New water entry',b,mt)}
+if(k==='e'){const b=ntBody('e',f,o)||((tw&&tw.name?tw.name+' • ':'')+(o.mins?dur(o.mins)+(o.dm?' (−'+dur(o.dm)+')':'')+' • ':'')+rs(o.amt));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'💧 نئی پانی کی انٹری':'💧 New water entry',b,mt)}
 else if(k==='p'){const b=ntBody('p',f,o)||((tw&&tw.name?tw.name+' • ':'')+rs(o.amt)+(o.how?' • '+o.how:''));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'💰 وصولی درج ہو گئی':'💰 Payment received',b,mt)}
 else{const b=ntBody('o',f,o)||((tw&&tw.name?tw.name+' • ':'')+'پرانا باقیہ: '+rs(o.amt));try{o.ntx=b}catch(e2){}ntPushSend(f.linkedUid,UR?'📜 پرانا باقیہ':'📜 Old balance added',b,mt)}}catch(e){}}
 function ntxCard(){const C=ntxGet(),T=(en,ur)=>BL()==='ur'?ur:en,opt=(k,v,tx)=>'<div class="ntxr'+((C[k]||'d')===v?' on':'')+'" onclick="ntxPick(\''+k+'\',\''+v+'\')"><span class="ntdot"></span><span class="nttx" dir="rtl">'+esc(tx)+'</span></div>';
@@ -1866,8 +1897,8 @@ function ntNavMsg(){try{if(!navigator.serviceWorker||!navigator.serviceWorker.ad
 try{window.addEventListener('hashchange',function(){try{hashNav()}catch(e){}})}catch(e){}
 /* v1.3.30: mahana khulasa — naye mahine mein pehli dafa app khulne par pichhle mahine ka hisaab: toast + malik ke apne mobile par push + Report mein line */
 const MNU=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
-function mrepCalc(){try{const d=new Date(),p=new Date(d.getFullYear(),d.getMonth()-1,1),pfx=p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0')+'-';let nE=0,mn=0,bill=0,paid=0;(db.farmers||[]).forEach(function(f){(f.entries||[]).forEach(function(x){if((x.date||'').indexOf(pfx)===0){nE++;mn+=+x.mins||0;bill+=+x.amt||0}});(f.pays||[]).forEach(function(x){if((x.date||'').indexOf(pfx)===0)paid+=+x.amt||0})});return {m:p.getMonth(),y:p.getFullYear(),nE:nE,mn:mn,bill:bill,paid:paid}}catch(e){return null}}
-function mrepLine(){try{if(ST.role!=='owner')return '';const c=mrepCalc();if(!c||(!c.nE&&!c.paid))return '';return '<div class="mut sm" style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px">📊 '+BT('Pichhle mahine')+' ('+(BL()==='ur'?MNU[c.m]:MN[c.m]+' '+c.y)+'): <b>'+c.nE+'</b> '+BT('entries')+' • '+(dur(c.mn)||'0 min')+' • '+BT('Kamai')+' <b>'+rs(c.bill)+'</b> • '+BT('Wasool hua ')+'<b>'+rs(c.paid)+'</b></div>'}catch(e){return ''}}
+function mrepCalc(){try{const d=new Date(),p=new Date(d.getFullYear(),d.getMonth()-1,1),pfx=p.getFullYear()+'-'+String(p.getMonth()+1).padStart(2,'0')+'-';let nE=0,mn=0,bill=0,paid=0,dm=0;(db.farmers||[]).forEach(function(f){(f.entries||[]).forEach(function(x){if((x.date||'').indexOf(pfx)===0){nE++;mn+=+x.mins||0;bill+=+x.amt||0;dm+=+x.dm||0}});(f.pays||[]).forEach(function(x){if((x.date||'').indexOf(pfx)===0)paid+=+x.amt||0})});return {m:p.getMonth(),y:p.getFullYear(),nE:nE,mn:mn,bill:bill,paid:paid,dm:dm}}catch(e){return null}}
+function mrepLine(){try{if(ST.role!=='owner')return '';const c=mrepCalc();if(!c||(!c.nE&&!c.paid))return '';return '<div class="mut sm" style="margin-top:8px;border-top:1px dashed var(--line);padding-top:6px">📊 '+BT('Pichhle mahine')+' ('+(BL()==='ur'?MNU[c.m]:MN[c.m]+' '+c.y)+'): <b>'+c.nE+'</b> '+BT('entries')+' • '+(dur(c.mn)||'0 min')+(c.dm?' • 🏷 '+BT('Discount')+' −'+dur(c.dm):'')+' • '+BT('Kamai')+' <b>'+rs(c.bill)+'</b> • '+BT('Wasool hua ')+'<b>'+rs(c.paid)+'</b></div>'}catch(e){return ''}}
 function mrepRun(){try{if(ST.role!=='owner'||!U)return;const d=new Date(),ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let st='';try{st=localStorage.getItem('aslam_mrep')||''}catch(e){}if(st===ym)return;if(!(db.farmers||[]).length){window.__mrT=(window.__mrT||0)+1;if(window.__mrT<3){try{setTimeout(function(){try{mrepRun()}catch(e){}},6000)}catch(e5){}}return}try{localStorage.setItem('aslam_mrep',ym)}catch(e2){}const c=mrepCalc();if(!c||(!c.nE&&!c.paid))return;const UR=BL()==='ur',ttl=UR?('\U0001F4CA '+MNU[c.m]+' کا خلاصہ'):('\U0001F4CA '+MN[c.m]+' '+c.y+' summary');const bd=UR?(c.nE+' انٹریاں • '+dur(c.mn)+' • '+rs(c.bill)+' کمائی • '+rs(c.paid)+' وصولی'):(c.nE+' entries • '+dur(c.mn)+' • '+rs(c.bill)+' kamai • '+rs(c.paid)+' wasooli');try{toast(ttl+' — '+bd)}catch(e3){}try{ntPushSend(U.uid,ttl,bd)}catch(e4){}}catch(e){}}
 function ntDiff(frId,d){try{
 if(ST.role!=='farmer'||!d)return;
@@ -1913,7 +1944,7 @@ return h}
 function fKhataH(){const t={bill:FDATA.bill||0,old:FDATA.old||0,paid:FDATA.paid||0,due:FDATA.due||0};
 const E=[...(FDATA.entries||[])].sort((a,b)=>((b.date||'')+(b.start||'')).localeCompare((a.date||'')+(a.start||'')));/* v1.3.21: nayi/aaj wali entry sab say uper */
 const P=[...(FDATA.pays||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-const tm=E.reduce((m,o)=>m+(+o.mins||0),0);
+const tm=E.reduce((m,o)=>m+(+o.mins||0),0),dmn=E.reduce((m,o)=>m+(+o.dm||0),0),dsv=Math.round(E.reduce((m,o)=>m+(+o.dm||0)/60*(o.rt||FDATA.rate||RATE),0));
 const dmy=d=>{const s=String(d||'');return s.length>=10?s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4):esc(s)};
 const num=n=>Math.round(+n||0).toLocaleString('en-US');
 /* v1.3.20: farmer khata — tasveer (IMG_6589) jaisa design: profile card + gehra neela baqaya card + 3 stats + rangi stacked rows (hamesha Urdu) */
@@ -1927,11 +1958,11 @@ let k='<div class="nt">'
 const any=E.length||P.length||t.old||t.bill;
 if(!any)k+='<div class="ksec"><div class="kempty it">'+BT('Abhi koi hisaab nahi — malik entry kare ga to yahan nazar aaye ga.')+'</div></div>';
 else{
-if(E.length){k+='<div class="nt wvsec"><div class="kst">پانی کا حساب</div><div class="wvlist" dir="rtl">';
+if(E.length){k+='<div class="nt wvsec"><div class="kst">پانی کا حساب</div>'+(dmn?'<div class="dcline" dir="rtl">🏷 کل رعایت: '+durU(dmn)+' — '+num(dsv)+' روپے کم</div>':'')+'<div class="wvlist" dir="rtl">';
 E.forEach((o,i)=>{const old=o.note==='Pichle saal ka baqaya',nt=old?'پرانا باقیہ':esc(o.note||'');
 k+='<div class="wvr wvc'+(i%5)+'"><div class="wvri"><div class="wvtop"><span class="wvd">'+durU(o.mins)+'</span>'+(o.date===today()?'<span class="wvaj">آج</span>':'')+'</div>'
 +(o.start?'<div class="wvtm">'+urT(o.start)+' - '+urT(o.end)+'</div>':'')
-+'<div class="wvdt"><bdi dir="ltr">'+dmy(o.date)+'</bdi></div>'+(nt?'<div class="wvnt'+(old?' wol':'')+'">'+nt+'</div>':'')+'</div>'
++'<div class="wvdt"><bdi dir="ltr">'+dmy(o.date)+'</bdi></div>'+(nt?'<div class="wvnt'+(old?' wol':'')+'">'+nt+'</div>':'')+(o.dm?'<span class="wvdc">🏷 رعایت: '+durU(o.dm)+'</span>':'')+'</div>'
 +'<div class="wvam"><b>'+num(o.amt)+'</b><i>روپے</i></div></div>'});
 k+='</div></div>'}
 k+='<div class="ksec nt"><div class="kst">💰 ادائیگیاں (جمع کی گئی رقم)</div>';
@@ -2594,7 +2625,7 @@ const fail=()=>{try{if(btn)btn.textContent='▶'}catch(e){}toast(BT(navigator.on
 gv().then(got).catch(()=>gv({source:'server'}).then(got).catch(fail))}catch(e){try{if(btn)btn.textContent='▶'}catch(e){}}}}
 
 /* Version number (Settings ke "Version v__" ke liye). v1.1.0 se version scheme badal gayi: ab semver-style (1.1.0, 1.1.1, 1.2.0 …). Feature-announcement popup v62 se mukammal band — ab koi update popup nahi aata. */
-const APPV='1.3.32';
+const APPV='1.3.33';
 
 /* Long-press par text-selection aur context-menu band (v62) — input/textarea mein paste ka menu chalta rehta hai */
 document.addEventListener('contextmenu',function(e){var t=e.target;try{if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return}catch(_){}e.preventDefault()},false);
